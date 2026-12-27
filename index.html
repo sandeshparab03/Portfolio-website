@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Sandesh Parab Portfolio</title>
+    <title>Sandesh's Portfolio | Full-StackDeveloper</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Sandesh Parab, a full-stack developer from Mumbai. Projects, skills and experience.">
     
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
 
@@ -20,309 +21,76 @@
     
     <link rel="stylesheet" href="css/flaticon.css">
     <link rel="stylesheet" href="css/icomoon.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+
     <link rel="stylesheet" href="css/style.css">
-
-
-
-<style>
-
-/*======================================
-//--//-->   ABOUT
-======================================*/
-
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
-
-.about-mf .about-img {
-  margin-bottom: 2rem;
-}
-
-.about-mf .about-img img {
-  margin-left: 100px;
-  
-}
-
-#about-section .big {
-    left: 50%;
-    transform: translateX(-40%);
-    text-align: center;
-}
-
-#about-section::before {
-    content: "";
-    display: block;
-    height: 50px;      /* delay by 5px */
-    margin-top: -120px;
-}
-
-
-/* project image zoom effect */
-
-.zoom-effect {
-  overflow: hidden;
-  transition: transform 0.3s ease-out;
-}
-
-.zoom-effect:hover {
-  transform: scale(1.1);
-}
-
-.profile-img {
-  width: 80px;
-  height: 500px;
-  object-fit: cover;
-  margin-right: 100px;
-  margin-top: 60px;
-  border-radius: 10px; /* optional */
-}
-
-<!--Resume- Section-->
-
-  .big-2-container {
-    display: flex;
-    justify-content: center; /* horizontal center */
-    align-items: center;     /* vertical center */
-    height: 100vh;           /* full viewport height */
-    position: relative;
-    overflow: hidden;
-	
-  }
-
-  .big-2 {
-    font-size: 8rem;        /* adjust as needed */
-    color: rgba(0,0,0,0.05); /* light background effect */
-    position: absolute;
-    text-align: center;
-    width: 100%;
-  }
-
-/* PROJECT SECTION */
-#project-section {
-    margin-top: 150px;
-}
-
-.ftco-hireme {
-    position: block;
-    background-size: cover;
-    background-position: center;
-    padding: 120px 0;
-}
-
-.project-heading span {
-    color: hsl(46, 100%, 50%); /* highlight color */
-}
-
-
-.btn-black-border {
-  border: 2px solid #000;
-}
-
-</style>
+    <link rel="stylesheet" href="css/custom.css">
 </head>
 
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
 	  
 
 <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html"
-          style="padding-top:10px; padding-bottom:10px; margin-top:15px;">
-             Portfolio Website</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+       <span style="color:#ffbd39;">Sandesh&rsquo;s Portfolio</span>
+    </a>
+    <!--The Menu button (phones only)-->
+    <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
+      data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="oi oi-menu"></span> Menu
+    </button>
 
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <!--ml-auto: Pushes menu items to the right.-->
-			<ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-            <li class="nav-item"><a href="#experience-and-education-section" class="nav-link"><span>Experience & Education</span></a></li>
-	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
+    <div class="collapse navbar-collapse" id="ftco-nav">
+      <!--ml-auto: Pushes menu items to the right.-->
+      <ul class="navbar-nav nav ml-auto">
+        <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
+        <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
+        <li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
+        <li class="nav-item"><a href="#experience-and-education-section" class="nav-link"><span>Experience &amp;
+              Education</span></a></li>
+        <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
+        <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
 
 
 <!-- HOME -->
-	  <section id="home-section" class="hero">
-		<!--owl-carousel: Activates Owl Carousel (JS library for sliders)-->
-		  <div class="home-slider  owl-carousel">
-	       <div class="slider-item ">
-	      	<div class="overlay"></div>
-	         <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<!--Image Container-->
-				<div class="one-third js-fullheight order-md-last">
-                  <div class="overlay"></div>
-                     <img src="static/images/san2.jpg" alt="Sandesh Photo" class="profile-img">
-                        </div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<!--Text Content-->
-					<div class="text">
-		          		<span class="subheading" style="font-size:18px;">Hello!</span>
-			            <h1 class="mb-4 mt-3">I'm <span>Sandesh Parab</span></h1>
+<section id="home-section" class="hero">
+  <!--owl-carousel: Activates Owl Carousel (JS library for sliders)-->
+  <div class="home-slider  owl-carousel">
+    <div class="slider-item">
+      <div class="overlay"></div>
+      <div class="container">
 
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
-						<br>
-			            <h2>Software Developer</h2>
-						<br>
-			            <p><a href="https://github.com/sandeshparab03" class="btn btn-white btn-outline-white py-3 px-4" target="blank_">My works</a></p>
-		            </div>
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
-		</div>
-    </section>
+        <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end"
+          data-scrollax-parent="true">
 
+          <!--Image Container-->
+          <div class="one-third js-fullheight order-md-last">
+            <div class="overlay"></div>
+            <img src="static/images/san2.jpg" alt="Sandesh Photo" class="profile-img">
+          </div>
 
-<!-- ABOUT -->
-   <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-10 col-lg-8">
-                <div class="row justify-content-center pb-3">
-                    <div class="col-md-12 heading-section ftco-animate text-center">
-                        <h1 class="big">About</h1>
-                        <h2 class="mb-4">About Me</h2>
-                        
-                       <p class="text-justify">Hello Everyone, I’m Sandesh Parab—a Developer who enjoys solving real-world problems and experimenting with new technologies. I’m passionate about creating intuitive designs, writing efficient code, and constantly upskilling to stay relevant in a fast-moving tech environment.
-
-When I’m not coding, you’ll find me on the football field or at the gym. These activities keep me focused, energized, and motivated—both in life and in tech.</p>
-                        
-                        <ul class="about-info mt-4 px-md-0 px-2 text-left d-inline-block">
-                            <li class="d-flex"><span>Profile:</span> <span>Software &amp; Web Development</span></li>
-                            <li class="d-flex"><span>Education:</span> <span>Bachelor of Engineering (Information Technology) </span></li>
-                            <li class="d-flex"><span>Languages:</span> <span>English, Marathi, Hindi</span></li>
-                            <li class="d-flex"><span>Interest:</span> <span>Football, Music</span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="counter-wrap ftco-animate d-flex mt-md-3 justify-content-center">
-                    <div class="text text-center">
-                        <p class="mb-4">
-							<!--JS animates 0 → 5-->
-                            <span class="number" data-number="5">0</span> <span>+</span>
-                            <span>&nbsp; Projects completed</span>
-                        </p>
-                        <p><a href="https://www.linkedin.com/in/sandesh-parab-a0a49a261/" class="btn btn-primary py-3 px-3" target="blank_">LinkedIn</a></p>
-                    </div>
-                </div>
+          <!--The text column-->
+          <div class="one-forth d-flex  align-items-center ftco-animate"
+            data-scrollax=" properties: { translateY: '70%' }">
+            <!--Text Content-->
+            <div class="text">
+              <span class="subheading" style="font-size:18px;"><b>Hello!</b></span>
+              <h1 class="mb-4 mt-3">I'm <span>Sandesh Parab</span></h1>
+              <h2 class="hero-role"><b>Full-Stack Developer</b></h2>
+              <!--Buttons-->
+              <p class="hero-buttons">
+                <a href="#project-section" class="btn btn-white btn-outline-white py-3 px-4">My works</a>
+                <a href="https://drive.google.com/uc?export=download&id=1ed5RN08CfrEP3UAIOLoYLumiNeNx4yBO"
+                  class="btn btn-primary py-3 px-4 ml-2">Download CV</a>
+              </p>
             </div>
-        </div>
-    </div>
-</section>
-
-
-
-<!---RESUME-->
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-    	<div class="container">
-    		<div style="margin-bottom: 300px;">
-    <div class="row justify-content-center pb-5">
-        <div class="col-md-10 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Resume</h1>
-			
-            <h2 style="margin-bottom: 1px;">Resume</h2>
-            <div class="row justify-content-center mt-2">
-                <div class="col-md-6 text-center ftco-animate">
-                    <p><a href="https://drive.google.com/file/d/1ed5RN08CfrEP3UAIOLoYLumiNeNx4yBO/view?usp=sharing" class="btn btn-primary py-4 px-5" target="_blank">Download CV</a></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-</section>
-
-<!--Experience-->
-<section class="ftco-section ftco-no-pb" id="experience-and-education-section">
-  <div class="row justify-content-center spacing-after-experience">
-		<h1 class="big-4">Experience</h1>
-		<div class="underline"></div>
-	</div>
-	<br>
-	<div class="row justify-content-center">
-	<div class="col-md-6">
-		<div class="resume-wrap ftco-animate">
-			<span class="date">December, 2023 - March, 2024</span>
-			<h2>Web Developer Intern</h2>
-			<span class="position" style="font-size: 20px";>DadsinTown</span>
-			<p class="mt-4">
-				DadsinTown is a Digital Marketing Startup based in Mumbai, having more than 50+ clients and have successfully completed many projects.
-			</p>
-			<ul>
-				<li>Assisted in developing frontend UI components and backend services using HTML, CSS, JavaScript, and Python.</li>
-				<li>Applied object-oriented programming principles and integrated SQL & NoSQL databases for application scalability.</li>
-				<li>Conducted debugging and performance optimization, and supported deployment processes.</li>
-			</ul>
-		</div>
-	</div>
-</div>
-
-
-<!--Education-->
-<div class="education-section">
-    
-    <div class="row justify-content-center mb-10">
-        <h1 class="big-4">Education</h1>
-        <div class="underline"></div>
-    </div>
-    <br>
-
-    <div class="row justify-content-center mb-5">
-        <div class="col-md-6">
-            <div class="resume-wrap ftco-animate">
-                <span class="date">2021-2025</span>
-                <h2>Bachelor of Engineering (Information Technology)</h2>
-                <span class="position">Thakur College of Engineering & Technology</span>
-                <p class="mt-4">CGPA: 8.31/10</p>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="resume-wrap ftco-animate">
-                <span class="date">2019-2021</span>
-                <h2>Junior College</h2>
-                <span class="position">Sathaye College of Science, Commerce & Arts</span><br>
-                <span class="position">Stream: Science</span>
-                <p class="mt-4">Score: 87.83%</p>
-            </div>
-        </div>
-    </div>
-</div>
-</section>
-    
-
-
-<!-- Project Section-->
-<section id="project-section" class="ftco-section">
-  <div class="ftco-hireme img d-flex align-items-center">
-
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-8 ftco-animate text-center">
-          <h2 class="mb-4 project-heading" style="text-align: center;">
-            Projects on GitHub
-          </h2>
-
-          <p>
-            <a href="https://github.com/sandeshparab03/"
-            class="btn btn-outline-secondary py-3 px-5"
-            target="_blank"
-            rel="noopener noreferrer">
-            GitHub
-            </a>
-          </p>
-
+          </div>
         </div>
       </div>
     </div>
@@ -330,77 +98,346 @@ When I’m not coding, you’ll find me on the football field or at the gym. The
 </section>
 
 
-<!---Contact Section-->
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-      <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Contact</h1>
-            <h2 class="mb-4">Contact Me</h2>
-            <p>Below are the details to reach out to me!</p>
+<!-- ABOUT -->
+<section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="row justify-content-center pb-3">
+          <div class="col-md-12 heading-section ftco-animate text-center">
+            <h1 class="big">About</h1>
+            <h2 class="mb-4">About Me</h2>
+
+            <p class="text-justify">Hello Everyone, I’m Sandesh Parab—a Developer who enjoys solving real-world problems
+              and experimenting with new technologies. I’m passionate about creating intuitive designs, writing
+              efficient code, and constantly upskilling to stay relevant in a fast-moving tech environment.
+
+              When I’m not coding, you’ll find me on the football field or at the gym. These activities keep me focused,
+              energized, and motivated—both in life and in tech.</p>
+
+            <ul class="about-info mt-4 px-md-0 px-2 text-left d-inline-block">
+              <li class="d-flex"><span>Profile:</span> <span>Full-Stack Development</span></li>
+              <li class="d-flex"><span>Education:</span> <span>Bachelor of Engineering (Information Technology)</span></li>
+              <li class="d-flex"><span>Interest:</span> <span>Football, Music</span></li>
+            </ul>
           </div>
         </div>
 
-        <div class="row d-flex contact-info mb-5">
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-map-signs"></span>
-          		</div>
-          		<h3 class="mb-4">Address</h3>
-	            <p>Mumbai, India</p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-phone2"></span>
-          		</div>
-          		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel://0101010101">+91 9930872984</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-paper-plane"></span>
-          		</div>
-          		<h3 class="mb-4">Email Address</h3>
-	            <p><a href="mailto:sandeshparab2026@gmail.com">sandeshparab2026@gmail.com</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-globe"></span>
-          		</div>
-          		<h3 class="mb-4">Download Resume</h3>
-	            <p><a href="https://drive.google.com/file/d/1ed5RN08CfrEP3UAIOLoYLumiNeNx4yBO/view?usp=sharing" target="blank_">Resume Link</a></p>
-	          </div>
-          </div>
+        <div class="counter-wrap ftco-animate d-flex mt-md-3 justify-content-center">
+          <div class="text text-center">
+            <p class="mb-4">
+              <!--JS animates 0 → 5-->
+              <span class="number" data-number="5">0</span> <span>+</span>
+              <span>&nbsp; Projects completed</span>
+            </p>
 
-		  <div class="container">
-			<br>
-			<br>
-			<div class="row justify-content-center">
+            <p>
+              <a href="https://www.linkedin.com/in/sandesh-parab-a0a49a261/" class="btn btn-primary py-3 px-3"
+                target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://drive.google.com/uc?export=download&id=1ed5RN08CfrEP3UAIOLoYLumiNeNx4yBO"
+                class="btn btn-primary py-3 px-3 ml-2">Download CV</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-			</div>
-				<br>
-					<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-					  <li class="ftco-animate normal-txt">Find me on  </li>
-					  <li class="ftco-animate"><a href="https://www.linkedin.com/in/sandesh-parab-a0a49a261/" target="blank_"><span class="icon-linkedin"></span></a></li>  
-					  <li class="ftco-animate"><a href="https://twitter.com/sandeshparab_" target="blank_"><span class="icon-twitter"></span></a></li>
-					  <li class="ftco-animate"><a href="https://www.facebook.com/sandesh.parab.512621/" target="blank_"><span class="icon-facebook"></span></a></li>
-				      <li class="ftco-animate"><a href="https://www.instagram.com/sandeshparab_/" target="blank_"><span class="icon-instagram"></span></a></li>
-					</ul>
-				<br>
-		   </div>
-   </div>
- </section>
+<!-- SKILLS -->
+<section class="ftco-section ftco-no-pb" id="skills-section">
+  <div class="container">
+    <div class="row justify-content-center pb-4">
+      <div class="col-md-8 heading-section text-center ftco-animate">
+        <span class="subheading">What I work with?</span>
+        <h2 class="mb-3">My Skills</h2>
+        <p>Technologies and tools I use to build and ship projects.</p>
+      </div>
+    </div>
+
+    <div class="row">
+
+      <!-- Languages -->
+      <div class="col-md-6 col-lg-4 d-flex ftco-animate mb-4">
+        <div class="skill-card w-100">
+          <div class="skill-icon" aria-hidden="true"><span class="oi oi-code"></span></div>
+          <h3>Languages</h3>
+          <ul class="skill-tags list-unstyled">
+            <li>Java</li>
+            <li>C++</li>
+            <li>Python</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Frontend -->
+      <div class="col-md-6 col-lg-4 d-flex ftco-animate mb-4">
+        <div class="skill-card w-100">
+          <div class="skill-icon" aria-hidden="true"><span class="oi oi-monitor"></span></div>
+          <h3>Frontend</h3>
+          <ul class="skill-tags list-unstyled">
+            <li>Responsive Design</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Bootstrap</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Backend & Databases -->
+      <div class="col-md-6 col-lg-4 d-flex ftco-animate mb-4">
+        <div class="skill-card w-100">
+          <div class="skill-icon" aria-hidden="true"><span class="oi oi-hard-drive"></span></div>
+          <h3>Backend &amp; Databases</h3>
+          <ul class="skill-tags list-unstyled">
+            <li>REST APIs</li>
+            <li>Node.JS</li>
+            <li>MySQL</li>
+            <li>MongoDB</li>
+            <li>PostgreSQL</li>
+            <li>OOP</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="col-md-6 col-lg-4 d-flex ftco-animate mb-4">
+        <div class="skill-card w-100">
+          <div class="skill-icon" aria-hidden="true"><span class="oi oi-wrench"></span></div>
+          <h3>Tools</h3>
+          <ul class="skill-tags list-unstyled">
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>VS Code</li>
+            <li>IntelliJ IDEA</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Core CS -->
+      <div class="col-md-6 col-lg-4 d-flex ftco-animate mb-4">
+        <div class="skill-card w-100">
+          <div class="skill-icon" aria-hidden="true"><span class="oi oi-layers"></span></div>
+          <h3>Core Concepts</h3>
+          <ul class="skill-tags list-unstyled">
+            <li>Data Structures &amp Algorithms</li>
+            <li>DBMS</li>
+            <li>SDLC</li>
+            <li>Deployment</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Soft skills -->
+      <div class="col-md-6 col-lg-4 d-flex ftco-animate mb-4">
+        <div class="skill-card w-100">
+          <div class="skill-icon" aria-hidden="true"><span class="oi oi-people"></span></div>
+          <h3>Soft Skills</h3>
+          <ul class="skill-tags list-unstyled">
+            <li>Problem Solving</li>
+            <li>Teamwork</li>
+            <li>Fast Learner</li>
+            <li>Communication</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 
- <!--Footer Section-->
-   <footer class="ftco-footer ftco-section">
+<!--Experience-->
+<section class="ftco-section ftco-no-pb" id="experience-and-education-section">
+  <div class="row justify-content-center spacing-after-experience">
+    <h1 class="big-4">Experience</h1>
+    <div class="underline"></div>
+  </div>
+  <br>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="resume-wrap ftco-animate">
+        <div class="resume-head">
+          <div class="resume-title">
+            <span class="position">DadsinTown</span>
+            <h2>Role: Web Developer Intern</h2>
+          </div>
+          <span class="date">Dec, 2023 - Mar, 2024</span>
+        </div>
+        <p class="mt-4">
+          DadsinTown is a Digital Marketing Startup based in Mumbai, having more than 50+ clients and have successfully
+          completed many projects.
+        </p>
+        <ul>
+          <li>Assisted in developing frontend UI components and backend services using HTML, CSS, JavaScript, and
+            Python.</li>
+          <li>Applied object-oriented programming principles and integrated SQL & NoSQL databases for application
+            scalability.</li>
+          <li>Conducted debugging and performance optimization, and supported deployment processes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+<!--Education-->
+<div class="education-section">
+
+  <div class="row justify-content-center mb-10">
+    <h1 class="big-4">Education</h1>
+    <div class="underline"></div>
+  </div>
+  <br>
+
+  <div class="row justify-content-center mb-5">
+    <div class="col-md-6">
+      <div class="resume-wrap ftco-animate">
+        <span class="date">2021-2025</span>
+        <h2>Bachelor of Engineering (Information Technology)</h2>
+        <span class="position">Thakur College of Engineering & Technology</span>
+        <p class="mt-4">CGPA: 8.31/10</p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="resume-wrap ftco-animate">
+        <span class="date">2019-2021</span>
+        <h2>Junior College (H.S.C)</h2>
+        <span class="position">Sathaye College of Science, Commerce & Arts</span><br>
+        <span class="position">Stream: Science</span>
+        <p class="mt-4">Score: 87.83%</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+    
+
+
+<!-- Project Section-->
+<section id="project-section" class="ftco-section">
+  <div class="container">
+    <div class="row justify-content-center pb-4">
+      <div class="col-md-8 text-center heading-section ftco-animate">
+        <h2 class="mb-3">Projects</h2>
+        <p>A few things I've built recently.</p>
+      </div>
+    </div>
+    <div class="row">
+      <!--Project 1-->
+      <div class="col-md-6 col-lg-4 ftco-animate mb-4">
+        <article class="project-card h-100">
+          <img src="static/images/Project1.png" alt="Screenshot of Project One" loading="lazy" width="600"
+            height="380">
+          <div class="p-4">
+            <h3>Full Stack NGO Website</h3>
+            <p>One line on the problem it solves and the result.</p>
+            <p class="tags"><span>Python</span><span>Flask</span><span>MySQL</span></p>
+            <a href="https://github.com/sandeshparab03/repo" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="https://live-demo-url" target="_blank" rel="noopener noreferrer">Live demo</a>
+          </div>
+        </article>
+      </div>
+      <!--Project 2-->
+      <div class="col-md-6 col-lg-4 ftco-animate mb-4">
+        <article class="project-card h-100">
+          <img src="static/images/project2.webp" alt="Screenshot of Project Two" loading="lazy" width="600"
+            height="380">
+          <div class="p-4">
+            <h3>Loan Eligibility Predictor</h3>
+            <p>One line on the problem it solves and the result.</p>
+            <p class="tags"><span>JavaScript</span><span>React</span><span>MongoDB</span></p>
+            <a href="https://github.com/sandeshparab03/repo" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="https://live-demo-url" target="_blank" rel="noopener noreferrer">Live demo</a>
+          </div>
+        </article>
+      </div>
+      <!--Project 3-->
+      <div class="col-md-6 col-lg-4 ftco-animate mb-4">
+        <article class="project-card h-100">
+          <img src="static/images/project3.webp" alt="Screenshot of Project Three" loading="lazy" width="600"
+            height="380">
+          <div class="p-4">
+            <h3>Insurance Policy & Claims Management System</h3>
+            <p>One line on the problem it solves and the result.</p>
+            <p class="tags"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span></p>
+            <a href="https://github.com/sandeshparab03/repo" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="https://live-demo-url" target="_blank" rel="noopener noreferrer">Live demo</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!---Contact Section-->
+<section class="ftco-section contact-section ftco-no-pb" id="contact-section">
+  <div class="container">
+
+    <div class="row justify-content-center mb-5 pb-3">
+      <div class="col-md-7 heading-section text-center ftco-animate">
+        <h1 class="big big-2" aria-hidden="true">Contact</h1>
+        <h2 class="mb-4">Contact Me</h2>
+        <p>Send me a message or reach out directly.</p>
+      </div>
+    </div>
+
+    <!-- Contact form -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-8 col-lg-6">
+        <form id="contact-form" class="contact-form-box" novalidate>
+
+          <div class="form-group">
+            <input type="text" name="name" class="form-control" placeholder="Your name" required minlength="2"
+              maxlength="80" autocomplete="name" aria-label="Your name">
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" class="form-control" placeholder="Your email" required maxlength="120"
+              autocomplete="email" aria-label="Your email">
+          </div>
+          <div class="form-group">
+            <textarea name="message" class="form-control" rows="5" placeholder="Your message" required minlength="10"
+              maxlength="2000" aria-label="Your message"></textarea>
+          </div>
+    
+          <button type="submit" class="btn btn-primary py-3 px-5">Send Message</button>
+          <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+<!-- Direct contact: LinkedIn + Email only -->
+<div class="row justify-content-center contact-info mb-5">
+
+  <div class="col-md-6 col-lg-4 d-flex">
+    <div class="align-self-stretch box p-4 text-center w-100">
+      <a class="icon d-flex align-items-center justify-content-center"
+        href="https://www.linkedin.com/in/sandesh-parab-a0a49a261/" target="_blank" rel="noopener noreferrer"
+        aria-label="Sandesh Parab on LinkedIn">
+        <span class="icon-linkedin" aria-hidden="true"></span>
+      </a>
+      <h3 class="mb-4">LinkedIn</h3>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4 d-flex">
+    <div class="align-self-stretch box p-4 text-center w-100">
+      <a class="icon d-flex align-items-center justify-content-center" href="mailto:sandeshparab2026@gmail.com"
+        aria-label="Send an email to Sandesh Parab">
+        <span class="icon-paper-plane" aria-hidden="true"></span>
+      </a>
+      <h3 class="mb-4">Email</h3>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+
+<!--Footer Section-->
+<footer class="ftco-footer ftco-section">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-12 text-center">
@@ -412,6 +449,7 @@ When I’m not coding, you’ll find me on the football field or at the gym. The
       </div>
     </div>
   </div>
+</footer>
 
 
   <!-- loader -->
@@ -432,6 +470,7 @@ When I’m not coding, you’ll find me on the football field or at the gym. The
   <script src="js/scrollax.min.js"></script>
   
   <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
     
   </body>
 </html>
