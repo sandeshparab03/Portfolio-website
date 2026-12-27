@@ -23,7 +23,7 @@
      127.0.0.1:5000 = your own computer, port 5000 (works only while testing).
      The backend must be running (npm start) and its CORS_ORIGIN must include
      the address of your website, otherwise the browser blocks the request. */
-  var API_URL = "http://127.0.0.1:5000/api/contact";
+  var API_URL = "https://portfolio-api-wl5y.onrender.com/api/contact";
  
   /* Find the <form id="contact-form"> in your HTML. */
   var form = document.getElementById("contact-form");
