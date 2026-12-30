@@ -359,46 +359,56 @@
 
 
 /* ============================================================
-   6. EXPERIENCE & EDUCATION
+   6. EXPERIENCE & EDUCATION  (two separate sections)
    ============================================================ */
-.education-section {
-  max-width: 1140px;
-  margin: 80px auto 0;      /* space above Education + centered */
-  padding: 0 15px;
+
+/* space below each section (before the next one).
+   .ftco-no-pb forces padding-bottom:0 !important, so !important is needed.
+   overflow-x: hidden removes the small sideways scroll caused by the rows. */
+#experience-section,
+#education-section {
+  padding-bottom: 70px !important;
+  padding-top: 60px;                /* space under the navbar when you click the link */
+  overflow-x: hidden;
 }
 
 /* both Education cards the same height */
-.education-section .col-md-6 {
+#education-section .col-md-6 {
   display: flex;
 }
-.education-section .resume-wrap {
+#education-section .resume-wrap {
   width: 100%;
 }
 
-/* space at the bottom of the Experience & Education section (before Projects) */
-#experience-and-education-section {
-  padding-bottom: 70px !important;
-  padding-top: 60px;
+/* Education dates on the right, like the Experience date */
+#education-section .resume-wrap .date {
+  display: block;
+  text-align: right;
+}
+
+/* make Education fill the screen, so nothing from Projects shows below it */
+#education-section {
+  min-height: 100vh;
 }
 
 /* Experience card header: company + role on the left, date on the right */
-#experience-and-education-section .resume-head {
+#experience-section .resume-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;            /* date lines up with the company line */
   flex-wrap: wrap;                  /* on narrow screens the date drops below */
   gap: 6px 12px;
 }
-#experience-and-education-section .resume-head .position {
+#experience-section .resume-head .position {
   display: block;
   font-size: 20px;
   margin-bottom: 2px;
 }
-#experience-and-education-section .resume-head h2 {
+#experience-section .resume-head h2 {
   margin: 0;
   font-size: 15px;
 }
-#experience-and-education-section .resume-head .date {
+#experience-section .resume-head .date {
   font-size: 20px;
   white-space: nowrap;
   margin-left: auto;                /* keeps it on the right even when it wraps */
