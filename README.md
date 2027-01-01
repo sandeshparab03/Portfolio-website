@@ -133,7 +133,7 @@ The free Render plan goes to sleep when idle, so the first message after a quiet
 
 ## Credits
 
-Started from a free Bootstrap 4 portfolio template and then customised heavily: new Skills, Experience, Education and Projects sections, a working contact form with a backend, and many layout and style changes. Thanks to the original template's author.
+Started from a free Bootstrap 4 portfolio template and then customised heavily: new Skills, Experience, Education and Projects sections, a working contact form with a backend, and many layout and style changes.
 
 ## Contact
 

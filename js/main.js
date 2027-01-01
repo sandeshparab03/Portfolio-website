@@ -82,6 +82,16 @@
 
 	onePageClick();
 	
+	// close the mobile menu after tapping a link
+	var closeMenuOnTap = function() {
+		$(document).on('click', '#ftco-nav a[href^="#"]', function () {
+			if ($('#ftco-nav').hasClass('show')) {
+				$('#ftco-nav').collapse('hide');
+				$('.js-fh5co-nav-toggle').removeClass('active');
+			}
+		});
+	};
+	closeMenuOnTap();
 
 	var carousel = function() {
 		$('.home-slider').owlCarousel({
