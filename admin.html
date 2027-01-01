@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keep this page out of Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Sandesh's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #000;
+      --card: #141414;
+      --card-border: rgba(255, 255, 255, .08);
+      --text: #e8e8e8;
+      --muted: #9a9a9a;
+      --gold: #ffbd39;
+      --danger: #ff6b6b;
+      --ok: #5ed38a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Poppins", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+
+    h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--gold); }
+    .sub { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+
+    button, .btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 7px 16px;
+      border: 1px solid rgba(255, 189, 57, .5);
+      background: transparent;
+      color: var(--gold);
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    button:hover, .btn:hover { background: var(--gold); color: #000; }
+    button:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    button:disabled { opacity: .5; cursor: default; }
+    button.danger { border-color: rgba(255, 107, 107, .5); color: var(--danger); }
+    button.danger:hover { background: var(--danger); color: #000; }
+
+    /* ---------- login ---------- */
+    .login {
+      max-width: 380px;
+      margin: 14vh auto 0;
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+    }
+    .login h1 { margin-bottom: 4px; }
+    .login label { display: block; margin: 20px 0 6px; font-size: 13px; color: var(--muted); }
+    .login input {
+      width: 100%;
+      padding: 11px 14px;
+      font: inherit;
+      color: var(--text);
+      background: #000;
+      border: 1px solid #333;
+      border-radius: 10px;
+    }
+    .login button { width: 100%; margin-top: 18px; padding: 11px; }
+
+    .error { min-height: 22px; margin: 12px 0 0; font-size: 13px; color: var(--danger); }
+    .error:empty { min-height: 0; margin: 0; }
+
+    /* ---------- toolbar ---------- */
+    .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .actions { display: flex; gap: 8px; }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin: 22px 0 18px;
+    }
+    .tab[aria-pressed="true"] { background: var(--gold); color: #000; }
+    .count { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+    /* ---------- messages ---------- */
+    .msg {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid #333;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .msg.unread { border-left-color: var(--gold); }
+    .msg-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; justify-content: space-between; }
+    .msg-name { font-size: 17px; font-weight: 600; color: #fff; margin: 0; }
+    .msg.unread .msg-name::after {
+      content: "NEW"; margin-left: 10px; padding: 2px 8px;
+      font-size: 10px; letter-spacing: 1px; border-radius: 999px;
+      background: var(--gold); color: #000; vertical-align: middle;
+    }
+    .msg-time { font-size: 12px; color: var(--muted); }
+    .msg-email { font-size: 14px; color: var(--gold); word-break: break-all; }
+    .msg-body {
+      margin: 12px 0 14px;
+      white-space: pre-wrap;        /* keeps the visitor's line breaks */
+      overflow-wrap: anywhere;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .msg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: #222; color: var(--text); padding: 10px 18px; border-radius: 10px;
+      font-size: 14px; border: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <main id="login-view" class="login" hidden>
+    <h1>Admin</h1>
+    <p class="sub">Sign in to read your messages.</p>
+    <form id="login-form">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit" id="login-btn">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- ============ MESSAGES ============ -->
+  <main id="app-view" class="wrap" hidden>
+    <div class="top">
+      <div>
+        <h1>Messages</h1>
+        <p class="sub">People who contacted you through your portfolio.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="refresh-btn">Refresh</button>
+        <button type="button" id="logout-btn">Log out</button>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" class="tab" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="tab" data-filter="unread" aria-pressed="false">Unread</button>
+      <span class="count" id="count"></span>
+    </div>
+
+    <p id="app-error" class="error" role="alert"></p>
+    <div id="list"></div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Where your backend lives. Change this after you deploy it, e.g.
+         "https://your-api.onrender.com" (no trailing slash). */
+      var API_BASE = "https://portfolio-api-wl5y.onrender.com";;
+
+      var TOKEN_KEY = "portfolio_admin_token";
+      var $ = function (id) { return document.getElementById(id); };
+
+      var loginView = $("login-view");
+      var appView = $("app-view");
+      var listEl = $("list");
+      var state = { messages: [], filter: "all" };
+
+      /* ---------- token handling (kept only until you close the tab) ---------- */
+      function getToken() {
+        try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; }
+      }
+      function setToken(t) {
+        try { t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      }
+
+      /* ---------- talking to the backend ---------- */
+      async function api(path, options) {
+        options = options || {};
+        var headers = { "Content-Type": "application/json" };
+        var token = getToken();
+        if (token) headers.Authorization = "Bearer " + token;
+
+        var res = await fetch(API_BASE + "/api/admin" + path, {
+          method: options.method || "GET",
+          headers: headers,
+          body: options.body ? JSON.stringify(options.body) : undefined
+        });
+        var json = await res.json().catch(function () { return {}; });
+
+        // Token missing/expired -> go back to the login screen
+        if (res.status === 401 && path !== "/login") {
+          showLogin();
+          throw new Error("Please log in again.");
+        }
+        if (!res.ok || !json.ok) throw new Error(json.error || "Something went wrong.");
+        return json;
+      }
+
+      /* ---------- screens ---------- */
+      function showLogin() {
+        setToken("");
+        appView.hidden = true;
+        loginView.hidden = false;
+        $("password").focus();
+      }
+      function showApp() {
+        loginView.hidden = true;
+        appView.hidden = false;
+        loadMessages();
+      }
+
+      var toastTimer;
+      function toast(text) {
+        var t = $("toast");
+        t.textContent = text;
+        t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+      }
+
+      /* ---------- login ---------- */
+      $("login-form").addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var btn = $("login-btn");
+        var err = $("login-error");
+        err.textContent = "";
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+        try {
+          var json = await api("/login", { method: "POST", body: { password: $("password").value } });
+          setToken(json.token);
+          $("password").value = "";
+          showApp();
+        } catch (e) {
+          err.textContent = e.message === "Failed to fetch"
+            ? "Could not reach the server."
+            : e.message;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Sign in";
+        }
+      });
+
+      $("logout-btn").addEventListener("click", showLogin);
+      $("refresh-btn").addEventListener("click", loadMessages);
+
+      /* ---------- filters ---------- */
+      document.querySelectorAll(".tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state.filter = tab.dataset.filter;
+          document.querySelectorAll(".tab").forEach(function (t) {
+            t.setAttribute("aria-pressed", String(t === tab));
+          });
+          render();
+        });
+      });
+
+      /* ---------- load + draw messages ---------- */
+      async function loadMessages() {
+        var err = $("app-error");
+        err.textContent = "";
+        try {
+          var json = await api("/messages");
+          state.messages = json.messages;
+          render();
+        } catch (e) {
+          if (!loginView.hidden) return;  // already sent back to login
+          err.textContent = e.message === "Failed to fetch" ? "Could not reach the server." : e.message;
+        }
+      }
+
+      function formatDate(iso) {
+        var d = new Date(iso);
+        return isNaN(d) ? "" : d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+      }
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;   // textContent = visitor text can never run as code
+        return node;
+      }
+
+      function render() {
+        var unread = state.messages.filter(function (m) { return !m.read; }).length;
+        $("count").textContent = state.messages.length + " total, " + unread + " unread";
+
+        var shown = state.filter === "unread"
+          ? state.messages.filter(function (m) { return !m.read; })
+          : state.messages;
+
+        listEl.textContent = "";
+        if (!shown.length) {
+          listEl.appendChild(el("p", "empty",
+            state.filter === "unread" ? "No unread messages." : "No messages yet."));
+          return;
+        }
+        shown.forEach(function (m) { listEl.appendChild(card(m)); });
+      }
+
+      function card(m) {
+        var box = el("article", "msg" + (m.read ? "" : " unread"));
+
+        var head = el("div", "msg-head");
+        head.appendChild(el("h2", "msg-name", m.name));
+        head.appendChild(el("span", "msg-time", formatDate(m.createdAt)));
+        box.appendChild(head);
+
+        var mail = el("a", "msg-email", m.email);
+        mail.href = "mailto:" + encodeURIComponent(m.email).replace("%40", "@");
+        box.appendChild(mail);
+
+        box.appendChild(el("p", "msg-body", m.message));
+
+        var actions = el("div", "msg-actions");
+
+        var reply = el("a", "btn", "Reply");
+        reply.href = "mailto:" + encodeURIComponent(m.email).replace("%40", "@") +
+          "?subject=" + encodeURIComponent("Re: your message on my portfolio");
+        actions.appendChild(reply);
+
+        var toggle = el("button", "", m.read ? "Mark as unread" : "Mark as read");
+        toggle.type = "button";
+        toggle.addEventListener("click", function () { setRead(m, !m.read, toggle); });
+        actions.appendChild(toggle);
+
+        var del = el("button", "danger", "Delete");
+        del.type = "button";
+        del.addEventListener("click", function () { remove(m, del); });
+        actions.appendChild(del);
+
+        box.appendChild(actions);
+        return box;
+      }
+
+      async function setRead(m, value, btn) {
+        btn.disabled = true;
+        try {
+          await api("/messages/" + m.id, { method: "PATCH", body: { read: value } });
+          m.read = value;
+          render();
+        } catch (e) {
+          btn.disabled = false;
+          toast(e.message);
+        }
+      }
+
+      async function remove(m, btn) {
+        if (!window.confirm("Delete this message from " + m.name + "? This cannot be undone.")) return;
+        btn.disabled = true;
+        try {
+          await api("/messages/" + m.id, { method: "DELETE" });
+          state.messages = state.messages.filter(function (x) { return x.id !== m.id; });
+          render();
+          toast("Message deleted");
+        } catch (e) {
+          btn.disabled = false;
+          toast(e.message);
+        }
+      }
+
+      /* ---------- start ---------- */
+      if (getToken()) showApp(); else showLogin();
+    })();
+  </script>
+</body>
+</html>
