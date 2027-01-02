@@ -84,14 +84,14 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
       return res.status(400).json({ ok: false, error: 'Message must be 10-2000 characters.' });
     }
 
-    await Message.create({ ...clean, ip: req.ip });
-    await Message.create({ ...clean, ip: req.ip });
+     await Message.create({ ...clean, ip: req.ip });
     notifyNewMessage(clean);              // no "await": the visitor doesn't wait for it
-    res.status(201).json({ ok: true });
     res.status(201).json({ ok: true });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ ok: false, error: 'Could not send message. Please try again.' });
+    if (!res.headersSent) {
+      res.status(500).json({ ok: false, error: 'Could not send message. Please try again.' });
+    }
   }
 });
 
