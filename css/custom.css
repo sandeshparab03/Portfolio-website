@@ -105,7 +105,7 @@
   height: 500px;
   object-fit: cover;
   margin-right: 100px;
-  margin-top: 60px;
+  margin-top: 140px;
   border-radius: 10px;
 }
 
@@ -584,76 +584,4 @@
   font-weight: 600;
 }
 
-/* ============================================================
-   MOBILE (phones and small tablets)
-   ============================================================ */
-@media (max-width: 991.98px) {
-
-  /* no sideways scroll */
-  html, body { overflow-x: hidden; }
-  .row { margin-left: 0; margin-right: 0; }
-  .row > [class*="col-"] { padding-left: 15px; padding-right: 15px; }
-
-  /* menu: solid background + bigger tap area */
-  #ftco-navbar .navbar-toggler {
-    padding: 10px 14px;
-    min-height: 44px;
-    font-size: 14px;
-    color: #fff !important;
-  }
-  #ftco-navbar .navbar-collapse {
-    background: #0b0b0b;
-    border-top: 1px solid rgba(255, 189, 57, .35);
-    margin: 8px -15px 0;
-    padding: 6px 15px 12px;
-  }
-  #ftco-navbar .nav-link {
-    display: block;
-    padding: 13px 4px !important;
-    font-size: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, .06);
-  }
-
-  /* hero buttons: easy to tap */
-  .hero-buttons .btn { min-height: 48px; font-size: 13px; }
-
-  /* readable text sizes */
-  .btn, a.btn, button.btn { font-size: 13px; }
-  .skill-tags li { font-size: 13px; padding: 6px 14px; }
-  .resume-wrap .position,
-  #education-section .resume-head .position { font-size: 13px; }
-
-  /* justified text leaves big gaps on narrow screens
-     (Bootstrap's .text-justify uses !important, so this needs it too) */
-  .text-justify,
-  #experience-section .resume-wrap p,
-  #experience-section .resume-wrap ul li { text-align: left !important; }
-
-  /* Experience header: date under the role, not squeezed */
-  #experience-section .resume-head .date { font-size: 16px; white-space: normal; margin-left: 0; }
-
-  /* project links: bigger tap targets */
-  .project-card a {
-    display: inline-block;
-    padding: 12px 14px 12px 0;
-    font-size: 14px;
-  }
-
-  /* contact links (LinkedIn / Email) */
-  #contact-section .contact-info .box a {
-    display: inline-block;
-    padding: 12px 0;
-    font-size: 15px;
-  }
-
-  /* project tech tags */
-  .tags span { font-size: 12.5px; padding: 3px 11px; }
-
-  /* form: no iOS zoom, comfortable fields */
-  .contact-form-box .form-control { font-size: 16px; min-height: 48px; }
-  .contact-form-box button[type="submit"] { width: 100%; min-height: 50px; }
-
-  /* big faded watermark words get cropped on phones */
-  .heading-section h1.big { font-size: 22vw; }
-}
 
