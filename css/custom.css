@@ -724,4 +724,12 @@
   }
 }
 
+/* Experience card: same side space as the Education cards on phones */
+@media (max-width: 767.98px) {
+  #experience-section .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
 
