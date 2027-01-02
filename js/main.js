@@ -69,10 +69,22 @@
 			event.preventDefault();
 
 			var href = $.attr(this, 'href');
-			var target = function () { return $(href).offset().top - 70; };
+			// position from the top of the page, ignoring animation transforms
+			var layoutTop = function (el) {
+				var y = 0;
+				while (el) { y += el.offsetTop; el = el.offsetParent; }
+				return y;
+			};
+			// where to scroll: the section's visible title sits just under the navbar
+			var target = function () {
+				if (href === '#home-section') return 0;
+				var $title = $(href).find('h1.big-4, .heading-section .subheading, .heading-section h2').filter(':visible').first();
+				var el = $title.length ? $title[0] : $(href)[0];
+				return Math.max(0, layoutTop(el) - $('#ftco-navbar').outerHeight() - 24);
+			};
 			var goToSection = function () {
 				$('html, body').animate({ scrollTop: target() }, 500, function () {
-					// once you scroll, the navbar leaves the page flow and the page shifts up,
+					// once you scroll, the navbar changes size and the page shifts,
 					// so check the position again and correct it
 					if (Math.abs($(window).scrollTop() - target()) > 2) {
 						$('html, body').animate({ scrollTop: target() }, 200);
