@@ -7,6 +7,7 @@ const rateLimit = require('express-rate-limit');
 
 const db = require('./db');
 const Message = require('./models/Message');
+const { notifyNewMessage } = require('./notify');
 
 const app = express();
 // Needed on Render/Railway so the rate limiter sees each visitor's real IP
@@ -84,6 +85,9 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     }
 
     await Message.create({ ...clean, ip: req.ip });
+    await Message.create({ ...clean, ip: req.ip });
+    notifyNewMessage(clean);              // no "await": the visitor doesn't wait for it
+    res.status(201).json({ ok: true });
     res.status(201).json({ ok: true });
   } catch (err) {
     console.error(err);
