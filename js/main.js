@@ -65,33 +65,35 @@
 
 	var onePageClick = function() {
 
-
 		$(document).on('click', '#ftco-nav a[href^="#"]', function (event) {
-	    event.preventDefault();
+			event.preventDefault();
 
-	    var href = $.attr(this, 'href');
+			var href = $.attr(this, 'href');
+			var target = function () { return $(href).offset().top - 70; };
+			var goToSection = function () {
+				$('html, body').animate({ scrollTop: target() }, 500, function () {
+					// once you scroll, the navbar leaves the page flow and the page shifts up,
+					// so check the position again and correct it
+					if (Math.abs($(window).scrollTop() - target()) > 2) {
+						$('html, body').animate({ scrollTop: target() }, 200);
+					}
+				});
+			};
 
-	    $('html, body').animate({
-	        scrollTop: $($.attr(this, 'href')).offset().top - 70
-	    }, 500, function() {
-	    	// window.location.hash = href;
-	    });
+			var $nav = $('#ftco-nav');
+			if ($nav.hasClass('show')) {
+				// phone: close the menu first, then scroll (the page height changes when it closes)
+				$nav.one('hidden.bs.collapse', goToSection).collapse('hide');
+				$('.js-fh5co-nav-toggle').removeClass('active');
+			} else {
+				goToSection();
+			}
 		});
 
 	};
 
 	onePageClick();
 	
-	// close the mobile menu after tapping a link
-	var closeMenuOnTap = function() {
-		$(document).on('click', '#ftco-nav a[href^="#"]', function () {
-			if ($('#ftco-nav').hasClass('show')) {
-				$('#ftco-nav').collapse('hide');
-				$('.js-fh5co-nav-toggle').removeClass('active');
-			}
-		});
-	};
-	closeMenuOnTap();
 
 	var carousel = function() {
 		$('.home-slider').owlCarousel({
