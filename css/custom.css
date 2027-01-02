@@ -704,3 +704,24 @@
 }
 
 
+/* hero buttons on phones: even spacing, side by side when they fit, stacked when they don't */
+@media (max-width: 991.98px) {
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .hero-buttons .btn {
+    margin: 0 !important;          /* removes the ml-2 so "gap" controls all spacing */
+    flex: 0 1 auto;
+  }
+}
+@media (max-width: 400px) {
+  .hero-buttons .btn {
+    flex: 1 1 100%;                /* stacked, full width, with the 14px gap between */
+    max-width: 280px;
+  }
+}
+
+
