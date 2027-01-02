@@ -105,7 +105,7 @@
   height: 500px;
   object-fit: cover;
   margin-right: 100px;
-  margin-top: 130px;
+  margin-top: 110px;
   margin-bottom: 30px;
   border-radius: 10px;
 }
@@ -583,6 +583,21 @@
 .ftco-footer .footer-text #year {
   color: #ffbd39;
   font-weight: 600;
+}
+
+/* Admin "Sign in" button: same look as Download CV */
+#contact-section .contact-info .box a.btn {
+  background: #ffbd39;
+  border-color: #ffbd39;
+  color: #000;
+  padding: 16px 28px;
+  font-size: 13px;
+  border-radius: 30px;
+}
+#contact-section .contact-info .box a.btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
 }
 
 
